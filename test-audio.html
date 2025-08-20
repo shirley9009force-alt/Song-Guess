@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音频测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .audio-test {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h1>音频文件测试</h1>
+    <p>这个页面用于测试音频文件是否可以正常加载和播放。</p>
+    
+    <div class="audio-test">
+        <h3>测试1: 直接HTML5 Audio标签</h3>
+        <audio controls>
+            <source src="audio/wemen.mp3.mp3" type="audio/mpeg">
+            您的浏览器不支持音频播放。
+        </audio>
+    </div>
+    
+    <div class="audio-test">
+        <h3>测试2: JavaScript Audio对象</h3>
+        <button onclick="testJSAudio()">播放音频</button>
+        <button onclick="stopJSAudio()">停止音频</button>
+        <div id="js-status" class="status"></div>
+    </div>
+    
+    <div class="audio-test">
+        <h3>测试3: 检查所有音频文件</h3>
+        <button onclick="checkAllAudio()">检查所有音频文件</button>
+        <div id="all-status" class="status"></div>
+    </div>
+    
+    <div class="audio-test">
+        <h3>解决方案</h3>
+        <p><strong>如果音频无法播放，请尝试以下解决方案：</strong></p>
+        <ol>
+            <li><strong>使用HTTP服务器：</strong> 音频文件需要通过HTTP协议访问，不能直接打开HTML文件</li>
+            <li><strong>启动本地服务器：</strong>
+                <ul>
+                    <li>Python: <code>python -m http.server 8000</code></li>
+                    <li>Node.js: <code>npx http-server</code></li>
+                    <li>PHP: <code>php -S localhost:8000</code></li>
+                </ul>
+            </li>
+            <li><strong>检查文件路径：</strong> 确保音频文件路径正确</li>
+            <li><strong>检查文件格式：</strong> 确保音频文件是有效的MP3格式</li>
+        </ol>
+    </div>
+    
+    <script>
+        let currentAudio = null;
+        
+        function testJSAudio() {
+            const statusDiv = document.getElementById('js-status');
+            statusDiv.innerHTML = '正在加载音频...';
+            statusDiv.className = 'status';
+            
+            try {
+                currentAudio = new Audio('audio/wemen.mp3.mp3');
+                
+                currentAudio.onloadstart = function() {
+                    statusDiv.innerHTML = '开始加载音频文件...';
+                };
+                
+                currentAudio.oncanplay = function() {
+                    statusDiv.innerHTML = '音频文件加载成功，可以播放！';
+                    statusDiv.className = 'status success';
+                };
+                
+                currentAudio.onerror = function(e) {
+                    statusDiv.innerHTML = '音频加载失败: ' + (e.message || '未知错误');
+                    statusDiv.className = 'status error';
+                };
+                
+                currentAudio.onended = function() {
+                    statusDiv.innerHTML += ' (播放完成)';
+                };
+                
+                currentAudio.play().then(() => {
+                    statusDiv.innerHTML = '音频正在播放...';
+                    statusDiv.className = 'status success';
+                }).catch(error => {
+                    statusDiv.innerHTML = '播放失败: ' + error.message;
+                    statusDiv.className = 'status error';
+                });
+                
+            } catch (error) {
+                statusDiv.innerHTML = '创建音频对象失败: ' + error.message;
+                statusDiv.className = 'status error';
+            }
+        }
+        
+        function stopJSAudio() {
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+                document.getElementById('js-status').innerHTML = '音频已停止';
+            }
+        }
+        
+        function checkAllAudio() {
+            const audioFiles = [
+                'audio/wemen.mp3.mp3',
+                'audio/qinghuaci.mp3.mp3',
+                'audio/yequ.mp3.mp3',
+                'audio/daoxiang.mp3.mp3',
+                'audio/gaobai.mp3.mp3'
+            ];
+            
+            const statusDiv = document.getElementById('all-status');
+            statusDiv.innerHTML = '正在检查音频文件...';
+            statusDiv.className = 'status';
+            
+            let results = [];
+            let completed = 0;
+            
+            audioFiles.forEach((file, index) => {
+                const audio = new Audio(file);
+                
+                audio.oncanplay = function() {
+                    results[index] = `✅ ${file} - 可以播放`;
+                    completed++;
+                    updateResults();
+                };
+                
+                audio.onerror = function() {
+                    results[index] = `❌ ${file} - 加载失败`;
+                    completed++;
+                    updateResults();
+                };
+                
+                // 触发加载
+                audio.load();
+            });
+            
+            function updateResults() {
+                if (completed === audioFiles.length) {
+                    const hasErrors = results.some(r => r.includes('❌'));
+                    statusDiv.innerHTML = results.join('<br>');
+                    statusDiv.className = hasErrors ? 'status error' : 'status success';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

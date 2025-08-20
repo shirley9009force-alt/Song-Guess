@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="听开头猜歌词 - 一个有趣的音乐猜歌游戏">
+    <meta name="keywords" content="猜歌,音乐游戏,歌词,娱乐">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#4CAF50">
+    <!-- 微信分享优化 -->
+    <meta property="og:title" content="听开头猜歌词">
+    <meta property="og:description" content="一个有趣的音乐猜歌游戏，听开头猜歌词！">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="icon.svg">
+    <title>听开头猜歌词</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🎵 听开头猜歌词</h1>
+            <div class="game-info">
+                <div class="attempts-left">
+                    <span>剩余机会: </span>
+                    <span id="attempts-left">3</span>
+                </div>
+                <div class="hint-status">
+                    <span>提示: </span>
+                    <span id="hints-left">可用</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-content">
+            <div class="lyrics-section">
+                <h2>歌词开头</h2>
+                <div class="lyrics-display" id="lyrics-display">
+                    <div class="lyrics-item">
+                        <button class="play-btn" onclick="playAudio()">
+                            <i class="fas fa-play"></i>
+                        </button>
+                        <span class="lyrics-text" id="lyrics-text">点击开始游戏</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="options-section">
+                <h2>选择歌曲</h2>
+                <div class="options-grid" id="options-grid">
+                    <!-- 选项将由JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button id="hint-btn" class="control-btn hint-btn">💡 使用提示</button>
+            <button id="new-game-btn" class="control-btn new-game-btn">🎮 新游戏</button>
+        </div>
+
+        <!-- 游戏结束模态框 -->
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>游戏结束</h2>
+                <p>很遗憾，三次机会已用完！</p>
+                <div class="correct-answers">
+                    <h3>正确答案：</h3>
+                    <div id="answers-list"></div>
+                </div>
+                <button onclick="newGame()" class="control-btn">再玩一次</button>
+            </div>
+        </div>
+        
+        <!-- 成功模态框 -->
+        <div id="success-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>恭喜答对！</h2>
+                <p>你成功猜出了歌曲！</p>
+                <button onclick="newGame()" class="control-btn">再玩一次</button>
+            </div>
+        </div>
+
+        <div id="success-modal" class="modal hidden">
+            <div class="modal-content success">
+                <h2>🎉 恭喜你！</h2>
+                <p id="success-message">答对了！继续挑战下一题吧！</p>
+                <button id="continue-btn" class="control-btn">继续游戏</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="audio-player" preload="none">
+        您的浏览器不支持音频播放。
+    </audio>
+
+    <script src="script.js"></script>
+    <script>
+        // 注册 Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

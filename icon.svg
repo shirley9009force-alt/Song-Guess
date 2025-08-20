@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- 背景圆形 -->
+  <circle cx="100" cy="100" r="90" fill="#4CAF50" stroke="#2E7D32" stroke-width="4"/>
+  
+  <!-- 音符符号 -->
+  <g fill="#ffffff">
+    <!-- 第一个音符 -->
+    <circle cx="70" cy="120" r="12"/>
+    <rect x="82" y="80" width="4" height="40"/>
+    <path d="M82 80 Q95 75 95 85 L95 95 Q82 90 82 80" fill="#ffffff"/>
+    
+    <!-- 第二个音符 -->
+    <circle cx="110" cy="110" r="12"/>
+    <rect x="122" y="70" width="4" height="40"/>
+    <path d="M122 70 Q135 65 135 75 L135 85 Q122 80 122 70" fill="#ffffff"/>
+  </g>
+  
+  <!-- 耳机图标 -->
+  <g stroke="#ffffff" stroke-width="3" fill="none">
+    <path d="M60 60 Q100 30 140 60"/>
+    <rect x="50" y="55" width="15" height="25" rx="7" fill="#ffffff"/>
+    <rect x="135" y="55" width="15" height="25" rx="7" fill="#ffffff"/>
+  </g>
+  
+  <!-- 问号 -->
+  <g fill="#FFD700" stroke="#FF8F00" stroke-width="2">
+    <circle cx="130" cy="140" r="15"/>
+    <text x="130" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#FF8F00">?</text>
+  </g>
+  
+  <!-- 装饰性音波 -->
+  <g stroke="#E8F5E8" stroke-width="2" fill="none" opacity="0.6">
+    <path d="M30 100 Q40 90 50 100 Q60 110 70 100"/>
+    <path d="M130 100 Q140 90 150 100 Q160 110 170 100"/>
+    <path d="M35 85 Q45 75 55 85"/>
+    <path d="M145 85 Q155 75 165 85"/>
+  </g>
+</svg>
